@@ -25,6 +25,16 @@ These are my personal preferences for every project. A project's own CLAUDE.md c
   7. Use the body to explain what changed and why, not how.
 - Run each commit message through the humanizer skill (`/humanizer:humanizer`) before committing, so it reads like a person wrote it.
 
+## Deploying
+
+- When a project deploys somewhere (a `wrangler.jsonc`/`wrangler.toml`, a deploy script in `package.json`, a deploy workflow, or steps in the README or CLAUDE.md), deploy as soon as the work goes live:
+  - **Private repos:** right after the pull request merges into `main`, from the updated `main`.
+  - **Public repos:** right after the push.
+- Use the project's own deploy steps, including its build command (for example `npm run build:cloudflare` and then `wrangler deploy`). Don't deploy feature branches or unmerged work.
+- Afterwards, check that the live site shows the change (fetch the page or look for the new content). Tell me the URL, and say plainly if the deploy failed.
+- If a deploy workflow in CI already deploys on merge or push, watch it pass instead of deploying by hand.
+- If `wrangler` fails with `fetch failed` / `ConnectTimeoutError` on a slow network, retry with `NODE_OPTIONS="--no-network-family-autoselection"`.
+
 ## READMEs and Markdown on GitHub
 
 - In Markdown that GitHub renders (a repo's `README.md`, `CONTRIBUTING.md`, other docs read on github.com), use GitHub alerts for callouts instead of bold "Note:" lines:
